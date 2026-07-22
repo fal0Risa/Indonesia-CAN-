@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja" data-tab="overview">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIELD DOSSIER — Rudi Putra / CAN Borneo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16241e;
+  --ink-soft:#3d453f;
+  --paper:#efe7d2;
+  --paper-raised:#f7f1e1;
+  --canopy:#1f4d3d;
+  --canopy-deep:#123328;
+  --moss:#52705d;
+  --ochre:#b7862f;
+  --ochre-soft:#e7cf9c;
+  --rust:#9c3b2e;
+  --rust-soft:#f0d9d3;
+  --line:#c9bd9c;
+  --shadow: 0 10px 30px rgba(18,51,40,0.14);
+  --radius: 4px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(circle at 15% 8%, rgba(31,77,61,0.05), transparent 40%),
+    var(--paper);
+  color:var(--ink);
+  font-family:'Inter','Noto Sans JP',sans-serif;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+[data-lang="ja"] .lang-en{display:none !important;}
+[data-lang="en"] .lang-ja{display:none !important;}
+h1,h2,h3,h4{font-family:'Source Serif 4','Noto Serif JP',serif; color:var(--canopy-deep); margin:0 0 .4em;}
+[data-lang="ja"] h1,[data-lang="ja"] h2,[data-lang="ja"] h3,[data-lang="ja"] h4{font-family:'Noto Serif JP','Source Serif 4',serif;}
+p{margin:0 0 1em;}
+a{color:var(--canopy);}
+.mono{font-family:'JetBrains Mono',monospace; letter-spacing:.03em;}
+
+/* topographic background texture for hero */
+.contour-bg{
+  position:absolute; inset:0; opacity:.35; pointer-events:none;
+  background-image:
+    repeating-radial-gradient(ellipse at 20% 30%, transparent 0 18px, rgba(31,77,61,0.10) 19px 20px),
+    repeating-radial-gradient(ellipse at 85% 70%, transparent 0 26px, rgba(183,134,47,0.10) 27px 28px);
+}
+
+/* ===== HEADER ===== */
+header.top{
+  position:sticky; top:0; z-index:50;
+  background:var(--canopy-deep);
+  color:var(--paper-raised);
+  border-bottom:3px solid var(--ochre);
+}
+.top-inner{max-width:1180px; margin:0 auto; padding:10px 22px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+.brand{display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ochre-soft); white-space:nowrap;}
+.brand b{color:#fff; font-size:.82rem;}
+nav.tabs{display:flex; gap:4px; flex-wrap:wrap; flex:1;}
+nav.tabs button{
+  background:transparent; border:1px solid rgba(255,255,255,0.18); color:rgba(255,255,255,0.75);
+  font:600 .82rem/1.3 'Inter','Noto Sans JP',sans-serif; padding:7px 13px; border-radius:3px 3px 0 0; cursor:pointer;
+  transition:all .15s;
+}
+nav.tabs button:hover{color:#fff; border-color:rgba(255,255,255,0.4);}
+nav.tabs button.active{background:var(--paper); color:var(--canopy-deep); border-color:var(--paper);}
+.langtoggle{display:flex; border:1px solid var(--ochre); border-radius:20px; overflow:hidden; font-family:'JetBrains Mono',monospace; font-size:.75rem;}
+.langtoggle button{background:transparent; border:none; color:var(--ochre-soft); padding:6px 14px; cursor:pointer; font:inherit;}
+.langtoggle button.active{background:var(--ochre); color:var(--canopy-deep); font-weight:700;}
+
+/* ===== LAYOUT ===== */
+main{max-width:1180px; margin:0 auto; padding:0 22px 80px;}
+.panel{display:none;}
+.panel.active{display:block; animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+/* ===== HERO ===== */
+.hero{position:relative; overflow:hidden; padding:56px 0 34px; border-bottom:1px solid var(--line);}
+.hero .eyebrow{font-family:'JetBrains Mono',monospace; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--rust); margin-bottom:10px;}
+.hero h1{font-size:2.5rem; max-width:760px; position:relative;}
+.hero p.lead{max-width:680px; font-size:1.08rem; color:var(--ink-soft); position:relative;}
+.compare-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:30px; position:relative;}
+.compare-card{background:var(--paper-raised); border:1px solid var(--line); border-left:4px solid var(--canopy); padding:18px 20px; box-shadow:var(--shadow);}
+.compare-card h4{font-size:1.02rem; margin-bottom:6px;}
+.compare-card .tag{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.68rem; background:var(--ochre-soft); color:#5a3f0e; padding:2px 8px; border-radius:10px; margin-bottom:8px;}
+
+/* ===== SECTION GENERIC ===== */
+section.block{padding:44px 0; border-bottom:1px solid var(--line);}
+section.block:last-child{border-bottom:none;}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:22px;}
+.filecode{font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--moss); text-transform:uppercase; letter-spacing:.1em;}
+.grid-2{display:grid; grid-template-columns:1.3fr .9fr; gap:34px;}
+@media(max-width:820px){.grid-2{grid-template-columns:1fr;}}
+
+/* stat grid */
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0 28px;}
+.stat{background:var(--canopy-deep); color:var(--paper-raised); padding:16px 14px; border-radius:var(--radius); position:relative; overflow:hidden;}
+.stat::before{content:""; position:absolute; right:-10px; top:-10px; width:60px; height:60px; background:var(--ochre); opacity:.15; border-radius:50%;}
+.stat .num{font-family:'Source Serif 4',serif; font-size:1.7rem; font-weight:700; color:var(--ochre-soft); display:block;}
+.stat .lbl{font-size:.78rem; opacity:.85;}
+
+/* timeline */
+.timeline{position:relative; margin:20px 0; padding-left:26px; border-left:2px solid var(--moss);}
+.tl-item{position:relative; margin-bottom:22px;}
+.tl-item::before{content:""; position:absolute; left:-32px; top:4px; width:11px; height:11px; border-radius:50%; background:var(--ochre); border:2px solid var(--canopy-deep);}
+.tl-year{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--rust); font-size:.82rem;}
+.tl-item h4{margin:2px 0 4px; font-size:1rem;}
+
+/* callout / threat box */
+.callout{background:var(--rust-soft); border:1px solid var(--rust); border-left:5px solid var(--rust); padding:16px 20px; border-radius:var(--radius); margin:20px 0;}
+.callout .head{font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--rust); font-weight:700; margin-bottom:6px;}
+.callout.note{background:#e4ecdf; border-color:var(--moss); border-left-color:var(--moss);}
+.callout.note .head{color:var(--canopy);}
+
+/* glossary term */
+.gloss{border-bottom:1.5px dotted var(--ochre); cursor:help; position:relative; font-weight:600; color:var(--canopy-deep);}
+#tooltip{position:fixed; max-width:280px; background:var(--canopy-deep); color:#fff; padding:10px 14px; font-size:.82rem; border-radius:4px; box-shadow:var(--shadow); z-index:200; display:none; line-height:1.5;}
+#tooltip b{color:var(--ochre-soft);}
+
+/* side card (profile) */
+.profile-card{background:var(--paper-raised); border:1px solid var(--line); padding:20px; box-shadow:var(--shadow); position:sticky; top:100px;}
+.profile-card dl{margin:0;}
+.profile-card dt{font-family:'JetBrains Mono',monospace; font-size:.7rem; text-transform:uppercase; color:var(--moss); margin-top:12px;}
+.profile-card dd{margin:2px 0 0; font-weight:500;}
+.copybtn, .printbtn{
+  margin-top:16px; width:100%; padding:10px; border:1px solid var(--canopy); background:transparent; color:var(--canopy-deep);
+  font:600 .82rem 'Inter','Noto Sans JP',sans-serif; border-radius:3px; cursor:pointer; transition:.15s;
+}
+.copybtn:hover, .printbtn:hover{background:var(--canopy); color:#fff;}
+
+/* pillar grid for CAN */
+.pillar-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0;}
+.pillar{background:var(--paper-raised); border:1px solid var(--line); border-top:3px solid var(--ochre); padding:16px; }
+.pillar h4{font-size:.98rem;}
+.pillar .n{font-family:'JetBrains Mono',monospace; color:var(--moss); font-size:.72rem;}
+
+/* source cards */
+.source-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;}
+.source-card{background:var(--paper-raised); border:1px solid var(--line); padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px;}
+.source-card .badge{align-self:flex-start; font-family:'JetBrains Mono',monospace; font-size:.65rem; background:var(--rust); color:#fff; padding:3px 9px; border-radius:10px; letter-spacing:.05em;}
+.source-card .badge.secondary{background:var(--moss);}
+.source-card h4{font-size:.98rem; margin-bottom:2px;}
+.source-card .meta{font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--moss);}
+.source-card a.readlink{margin-top:auto; font-weight:700; font-size:.85rem;}
+
+/* supply chain diagram */
+.chain-wrap{overflow-x:auto; margin:24px 0; padding-bottom:6px;}
+.chain{display:flex; align-items:stretch; gap:0; min-width:760px;}
+.chain .node{flex:1; background:var(--paper-raised); border:1.5px solid var(--canopy); padding:14px 12px; text-align:center; position:relative;}
+.chain .node h5{margin:0 0 4px; font-size:.85rem; color:var(--canopy-deep);}
+.chain .node span{font-size:.72rem; color:var(--ink-soft);}
+.chain .arrow{width:26px; display:flex; align-items:center; justify-content:center; color:var(--ochre); font-size:1.3rem; flex-shrink:0;}
+.chain-layer{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+.chain-layer .tag{background:var(--ochre-soft); color:#5a3f0e; font-family:'JetBrains Mono',monospace; font-size:.7rem; padding:4px 10px; border-radius:10px;}
+
+/* comparison table */
+table.cert{width:100%; border-collapse:collapse; margin:16px 0; font-size:.92rem;}
+table.cert th, table.cert td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top;}
+table.cert th{background:var(--canopy-deep); color:#fff; font-family:'JetBrains Mono',monospace; font-size:.75rem; text-transform:uppercase;}
+table.cert tr:nth-child(even) td{background:rgba(183,134,47,0.06);}
+
+/* case study accordion */
+.acc-item{border:1px solid var(--line); margin-bottom:10px; background:var(--paper-raised);}
+.acc-head{width:100%; text-align:left; background:none; border:none; padding:14px 18px; font:700 .95rem/1.4 'Inter','Noto Sans JP',sans-serif; color:var(--canopy-deep); cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px;}
+.acc-head .flag{font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:2px 8px; border-radius:10px; background:var(--rust); color:#fff; flex-shrink:0;}
+.acc-head .flag.pos{background:var(--moss);}
+.acc-body{max-height:0; overflow:hidden; transition:max-height .3s ease; padding:0 18px;}
+.acc-body-inner{padding:0 0 16px;}
+.acc-item.open .acc-body{max-height:600px;}
+.acc-item.open .acc-head::after{transform:rotate(180deg);}
+.acc-head::after{content:"▾"; color:var(--ochre); transition:.2s;}
+
+footer{padding:30px 22px; text-align:center; font-size:.8rem; color:var(--moss); font-family:'JetBrains Mono',monospace;}
+
+@media print{
+  header.top, .copybtn, .printbtn, nav.tabs, .langtoggle{display:none !important;}
+  .panel{display:block !important;}
+  body{background:#fff;}
+}
+</style>
+</head>
+<body>
+
+<div id="tooltip"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span>🌿</span><b>FIELD DOSSIER</b> · Kalimantan &amp; Sumatra Conservation Case Files</div>
+    <nav class="tabs" id="tabnav">
+      <button data-tab="overview" class="active"><span class="lang-ja">概要</span><span class="lang-en">Overview</span></button>
+      <button data-tab="rudi"><span class="lang-ja">CASE 01・ルディ・プトラ</span><span class="lang-en">CASE 01 · Rudi Putra</span></button>
+      <button data-tab="can"><span class="lang-ja">CASE 02・CANボルネオ</span><span class="lang-en">CASE 02 · CAN Borneo</span></button>
+      <button data-tab="chain"><span class="lang-ja">企業・サプライチェーン</span><span class="lang-en">Corporate &amp; Supply Chain</span></button>
+      <button data-tab="sources"><span class="lang-ja">参考文献</span><span class="lang-en">Sources</span></button>
+    </nav>
+    <div class="langtoggle">
+      <button data-setlang="ja" class="active">日本語</button>
+      <button data-setlang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="panel active" id="panel-overview">
+  <div class="hero">
+    <div class="contour-bg"></div>
+    <div class="eyebrow lang-ja">FIELD DOSSIER — 概要 / OVERVIEW</div>
+    <div class="eyebrow lang-en">FIELD DOSSIER — OVERVIEW</div>
+
+    <h1 class="lang-ja">現場から見るインドネシアの森林保全:<br>ふたつのケーススタディ</h1>
+    <h1 class="lang-en">Field Conservation in Indonesia:<br>Two Case Studies</h1>
+
+    <p class="lead lang-ja">本ドキュメントは、スマトラ島レウセル生態系で違法パーム油農園と対峙してきた生物学者ルディ・プトラ氏と、ボルネオ島（カリマンタン）を拠点とする現場密着型NGO「Conservation Action Network Borneo（CANボルネオ）」の取り組みを、日本語・英語それぞれの資料として深掘りする調査資料です。最後には、両者に共通する構造的背景——企業・ステイクホルダー・パーム油サプライチェーン——を独立したパートとして議論します。</p>
+    <p class="lead lang-en">This dossier is a deep-dive research document on two Indonesian conservation actors: biologist Rudi Putra, who has confronted illegal palm-oil plantations in Sumatra's Leuser Ecosystem, and Conservation Action Network Borneo (CAN Borneo), a grassroots NGO based in Kalimantan. Japanese and English materials are provided separately for each case, and a standalone closing section discusses the shared structural backdrop: companies, stakeholders, and the palm-oil supply chain.</p>
+
+    <div class="compare-cards">
+      <div class="compare-card">
+        <span class="tag lang-ja">CASE 01 — スマトラ島</span><span class="tag lang-en">CASE 01 — SUMATRA</span>
+        <h4>Rudi Putra</h4>
+        <p class="lang-ja" style="margin:0;font-size:.92rem;">レウセル生態系（260万ha）／Forum Konservasi Leuser（FKL）主宰／2014年ゴールドマン環境賞受賞。違法パーム油農園26カ所を撤去し、約486haの生息地を再生。</p>
+        <p class="lang-en" style="margin:0;font-size:.92rem;">Leuser Ecosystem (2.6M ha) · Leads Forum Konservasi Leuser (FKL) · 2014 Goldman Environmental Prize. Dismantled 26 illegal oil-palm plantations, restoring roughly 486 ha (1,200 acres) of habitat.</p>
+      </div>
+      <div class="compare-card" style="border-left-color:var(--ochre);">
+        <span class="tag lang-ja">CASE 02 — カリマンタン島</span><span class="tag lang-en">CASE 02 — KALIMANTAN</span>
+        <h4>CAN Borneo</h4>
+        <p class="lang-ja" style="margin:0;font-size:.92rem;">2019年設立、東カリマンタン州ベラウ県拠点。スタッフ77名・ボランティア314名。野生動物レスキュー、森林再生、コミュニティレンジャーなど6本柱で活動。</p>
+        <p class="lang-en" style="margin:0;font-size:.92rem;">Founded 2019, based in Berau, East Kalimantan. 77 staff and 314 volunteers. Runs six program pillars including wildlife rescue, forest restoration, and community forest rangers.</p>
+      </div>
+      <div class="compare-card" style="border-left-color:var(--rust);">
+        <span class="tag lang-ja">共通の構造</span><span class="tag lang-en">SHARED STRUCTURE</span>
+        <h4><span class="lang-ja">パーム油サプライチェーン</span><span class="lang-en">The Palm-Oil Supply Chain</span></h4>
+        <p class="lang-ja" style="margin:0;font-size:.92rem;">両ケースの脅威の根本には、栽培農園から国際ブランドに至るサプライチェーンと、認証・規制のガバナンスギャップがある。詳細は独立パートで議論。</p>
+        <p class="lang-en" style="margin:0;font-size:.92rem;">Behind both cases lies the same chain — from plantation to global brand — and the governance gap between voluntary certification and binding regulation. Discussed in its own section below.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUDI PUTRA ============ -->
+<section class="panel" id="panel-rudi">
+  <div class="section-head">
+    <div>
+      <div class="filecode">CASE FILE NO. 01 — LEUSER ECOSYSTEM, ACEH &amp; NORTH SUMATRA</div>
+      <h2 class="lang-ja">ルディ・プトラ：レウセル生態系の守り人</h2>
+      <h2 class="lang-en">Rudi Putra: Guardian of the Leuser Ecosystem</h2>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h3 class="lang-ja">プロフィールと経歴</h3>
+      <h3 class="lang-en">Profile &amp; Career</h3>
+
+      <p class="lang-ja">ルディ・プトラ氏は1977年、アチェ州アチェ・タミアン県生まれの生物学者。地元シアクアラ大学（Universitas Syiah Kuala、バンダ・アチェ）で生物学を学び、2000年から保全活動家としてのキャリアを開始した。当初はスマトラサイ（<span class="gloss" title="スマトラサイ：世界最小・最も体毛の多いサイ。IUCNレッドリストで絶滅寸前種(Critically Endangered)に指定。4年に1度しか繁殖しない超低繁殖率が保全上の最大の課題。">Sumatran rhino</span>）の保護から着手し、その後、活動の中心はレウセル生態系全体の違法パーム油農園撤去へと広がった。</p>
+      <p class="lang-en">Rudi Putra is a <span class="gloss" title="A scientist who studies living organisms and ecosystems.">biologist</span> born in 1977 in Aceh Tamiang, Aceh Province, Sumatra. He studied biology at Syiah Kuala University in Banda Aceh and began his career as a conservation activist in 2000, starting with protection of the <span class="gloss" title="The world's smallest and hairiest rhino species; IUCN Red List &quot;Critically Endangered&quot; with fewer than roughly 80 individuals left. Reproduces only once every four years, making population recovery extremely slow.">Sumatran rhino</span> before broadening his work to dismantling illegal oil-palm plantations across the wider Leuser Ecosystem.</p>
+
+      <p class="lang-ja">彼が率いる草の根組織 <b>Forum Konservasi Leuser（FKL, レウセル保全フォーラム）</b>は、コミュニティの住民から始まり、地方官僚、さらには警察までを巻き込む「支持の連鎖」を丹念に築いたうえで、最終的に農園主本人と直接交渉するという段階的な手法を用いた。これにより、対立ではなく合意形成による農園撤去を実現した。</p>
+      <p class="lang-en">His grassroots organization, the <b>Leuser Conservation Forum (FKL)</b>, built a deliberate "chain of support" — starting with local community members, then bringing in district officials and police — before Putra himself sat down face-to-face with plantation owners. This staged approach allowed plantations to be dismantled through negotiated agreement rather than confrontation.</p>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="num">26</span><span class="lbl lang-ja">撤去した違法農園数</span><span class="lbl lang-en">illegal plantations dismantled</span></div>
+        <div class="stat"><span class="num">~486 ha</span><span class="lbl lang-ja">再生された生息地(約1,200エーカー)</span><span class="lbl lang-en">habitat restored (~1,200 acres)</span></div>
+        <div class="stat"><span class="num">28</span><span class="lbl lang-ja">日々巡回するパトロールチーム</span><span class="lbl lang-en">daily patrol teams</span></div>
+        <div class="stat"><span class="num">0%</span><span class="lbl lang-ja">スマトラサイの密猟率(2000年代初頭以降)</span><span class="lbl lang-en">Sumatran rhino poaching rate since early 2000s</span></div>
+        <div class="stat"><span class="num">1.4M+</span><span class="lbl lang-ja">2013年請願の署名数</span><span class="lbl lang-en">signatures on his 2013 petition</span></div>
+        <div class="stat"><span class="num">2.6M ha</span><span class="lbl lang-ja">レウセル生態系の総面積</span><span class="lbl lang-en">total area of the Leuser Ecosystem</span></div>
+      </div>
+
+      <h3 class="lang-ja">経歴タイムライン</h3>
+      <h3 class="lang-en">Career Timeline</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year">1977</div><h4 class="lang-ja">アチェ・タミアン県で誕生</h4><h4 class="lang-en">Born in Aceh Tamiang</h4></div>
+        <div class="tl-item"><div class="tl-year">2000</div><h4 class="lang-ja">シアクアラ大学卒業後、保全活動を開始。スマトラサイ保護に注力</h4><h4 class="lang-en">Graduates from Syiah Kuala University; begins conservation work focused on the Sumatran rhino</h4></div>
+        <div class="tl-item"><div class="tl-year">2000年代</div><h4 class="lang-ja">FKLを主導し、違法農園の撤去活動を本格化。スマトラサイの密猟ゼロを維持</h4><h4 class="lang-en">Leads FKL; ramps up dismantling of illegal plantations while maintaining zero rhino poaching</h4></div>
+        <div class="tl-item"><div class="tl-year">2013</div><h4 class="lang-ja">より強力な森林保全法の施行を求める請願を開始、140万人超が署名</h4><h4 class="lang-en">Launches a petition urging stronger conservation law enforcement; gathers 1.4M+ signatures</h4></div>
+        <div class="tl-item"><div class="tl-year">2014</div><h4 class="lang-ja"><span class="gloss" title="通称「グリーンノーベル賞」。世界6地域から毎年6名の草の根環境活動家を表彰する国際賞。">ゴールドマン環境賞</span>を受賞</h4><h4 class="lang-en">Receives the <span class="gloss" title="Often called the &quot;Green Nobel Prize&quot;; an annual award recognizing six grassroots environmental activists from six world regions.">Goldman Environmental Prize</span></h4></div>
+        <div class="tl-item"><div class="tl-year">2016–21</div><h4 class="lang-ja">HAkA(森林・自然・環境アチェ財団)などと共に、アチェ州空間計画をめぐる訴訟・ロビー活動を継続</h4><h4 class="lang-en">Continues litigation and advocacy over Aceh's spatial plan alongside HAkA (Forest, Nature and Environment of Aceh)</h4></div>
+        <div class="tl-item"><div class="tl-year">2025–26</div><h4 class="lang-ja">アチェ州空間計画(RTRWA 2025-2045)へのレウセル生態系の明記を求める動きが続く。年末の洪水・地滑り災害が空間計画の重要性を再認識させる</h4><h4 class="lang-en">Continued push to have the Leuser Ecosystem formally written into Aceh's 2025–2045 spatial plan; late-2025 floods and landslides underline the stakes</h4></div>
+      </div>
+
+      <div class="callout">
+        <div class="head lang-ja">⚠ 現在の脅威：アチェ州空間計画</div>
+        <div class="head lang-en">⚠ CURRENT THREAT: ACEH'S SPATIAL PLAN</div>
+        <p class="lang-ja">レウセル生態系(KEL)は国レベルでは保護区とされているが、アチェ州の<span class="gloss" title="空間計画(RTRW):土地利用・開発許可の根拠となる行政計画。道路・鉱山・農園開発の可否を事実上左右する。">州空間計画(RTRWA)</span>にはKELが明記されておらず、既に違法に敷設された道路網を事実上合法化しかねないと指摘されてきた。2025年9月には市民団体が、2025〜2045年版RTRWAの改定審議において、KELを「国家戦略地域(KSN)」に含めるよう公聴会で要求した。同年末にはアチェ・北スマトラで洪水・地滑りが多発し、被災地の多くがレウセル上流の劣化した流域と重なっていたことから、空間計画の緊急性が改めて浮き彫りになった。</p>
+        <p class="lang-en">While the Leuser Ecosystem (KEL) is a nationally designated protected area, Aceh's provincial <span class="gloss" title="Spatial plan (RTRW): the administrative land-use blueprint that determines whether roads, mines, and plantations can legally be developed on a given parcel.">spatial plan (RTRWA)</span> has historically failed to name it, risking the effective legalization of roads already cut illegally through the forest. In September 2025, civil-society groups called at a public hearing for KEL to be written into the 2025–2045 RTRWA as a National Strategic Area. Late-2025 floods and landslides across Aceh and North Sumatra — concentrated in degraded watersheds upstream in Leuser — underscored the urgency of the issue.</p>
+      </div>
+
+      <h3 class="lang-ja">思想と展望</h3>
+      <h3 class="lang-en">Philosophy &amp; Outlook</h3>
+      <p class="lang-ja">プトラ氏は一貫して「保全は2年・5年の短期プログラムではなく、世代を超えた取り組みである」と強調する。ゴールドマン賞の受賞を自ら「罠」と評しつつ、次世代の担い手育成や、他地域の活動家とのネットワーク形成の重要性を説いている。彼にとってレウセルは「水そのもの」であり、アチェ・北スマトラ数百万人の生活を支える水源林として位置づけられている。</p>
+      <p class="lang-en">Putra consistently frames conservation as a multi-generational effort, not a two- or five-year program. He has jokingly called the Goldman Prize a "trap" that commits its winners to a lifetime of service, and stresses training the next generation of local conservationists and building networks with activists elsewhere. For Putra, Leuser is, in his words, water itself — the watershed forest sustaining millions of people across Aceh and North Sumatra.</p>
+    </div>
+
+    <aside class="profile-card">
+      <h4 style="margin-bottom:2px;" class="lang-ja">クイックリファレンス</h4>
+      <h4 style="margin-bottom:2px;" class="lang-en">Quick Reference</h4>
+      <dl>
+        <dt class="lang-ja">氏名</dt><dt class="lang-en">Name</dt><dd>Rudi Putra</dd>
+        <dt class="lang-ja">生年</dt><dt class="lang-en">Born</dt><dd>1977, Aceh Tamiang</dd>
+        <dt class="lang-ja">専門</dt><dt class="lang-en">Field</dt><dd class="lang-ja">生物学</dd><dd class="lang-en">Biology</dd>
+        <dt class="lang-ja">所属</dt><dt class="lang-en">Organization</dt><dd>Forum Konservasi Leuser (FKL)</dd>
+        <dt class="lang-ja">主な受賞</dt><dt class="lang-en">Key Award</dt><dd class="lang-ja">ゴールドマン環境賞（2014）</dd><dd class="lang-en">Goldman Environmental Prize (2014)</dd>
+        <dt class="lang-ja">活動地域</dt><dt class="lang-en">Region</dt><dd class="lang-ja">レウセル生態系（アチェ州・北スマトラ州）</dd><dd class="lang-en">Leuser Ecosystem, Aceh &amp; North Sumatra</dd>
+        <dt class="lang-ja">対象種</dt><dt class="lang-en">Focal Species</dt><dd class="lang-ja">スマトラサイ、スマトラゾウ、スマトラトラ、オランウータン</dd><dd class="lang-en">Sumatran rhino, elephant, tiger, orangutan</dd>
+      </dl>
+      <button class="copybtn" data-copy="rudi"><span class="lang-ja">📋 要約をコピー</span><span class="lang-en">📋 Copy Summary</span></button>
+      <button class="printbtn" onclick="window.print()"><span class="lang-ja">🖨 この資料を印刷/PDF化</span><span class="lang-en">🖨 Print / Save as PDF</span></button>
+    </aside>
+  </div>
+
+  <h3 class="lang-ja">この人物についての必読記事</h3>
+  <h3 class="lang-en">Must-Read Articles on Rudi Putra</h3>
+  <div class="source-grid">
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>Rudi Putra — Goldman Environmental Prize</h4>
+      <div class="meta">goldmanprize.org/recipient/rudi-putra</div>
+      <p class="lang-ja" style="font-size:.9rem;">受賞公式プロフィール。生い立ちから撤去活動の手法、成果までを最も正確にまとめた一次資料。</p>
+      <p class="lang-en" style="font-size:.9rem;">The official prize profile — the most authoritative primary-source summary of his background, methods, and results.</p>
+      <a class="readlink" href="https://www.goldmanprize.org/recipient/rudi-putra/" target="_blank" rel="noopener">→ Read source</a>
+    </div>
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>"Never too late to save Earth" — Mongabay Q&amp;A (2021)</h4>
+      <div class="meta">news.mongabay.com · June 2021</div>
+      <p class="lang-ja" style="font-size:.9rem;">プトラ氏本人へのロングインタビュー。レウセルの価値観、日々の活動、将来展望を本人の言葉で知ることができる。</p>
+      <p class="lang-en" style="font-size:.9rem;">A long-form interview in Putra's own words — the clearest window into his values and day-to-day work.</p>
+      <a class="readlink" href="https://news.mongabay.com/2021/06/never-too-late-to-save-earth-qa-with-leuser-forest-guardian-rudi-putra/" target="_blank" rel="noopener">→ Read source</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4 class="lang-ja">レウセル生態系空間計画：センヤール後の逃せぬ好機</h4>
+      <h4 class="lang-en">Leuser Spatial Planning: A Momentum Not to Be Wasted</h4>
+      <div class="meta">Yayasan HAkA · 2026</div>
+      <p class="lang-ja" style="font-size:.9rem;">2025年末の洪水・地滑り災害を踏まえ、空間計画の欠陥がどのように災害リスクを増幅させたかを分析。現在進行形の脅威を理解する必読資料。</p>
+      <p class="lang-en" style="font-size:.9rem;">Analyzes how gaps in spatial planning amplified the late-2025 floods and landslides — essential for understanding the ongoing threat.</p>
+      <a class="readlink" href="https://haka.or.id/en/leuser-ecosystem-spatial-planning-a-momentum-not-to-be-wasted-post-senyar/" target="_blank" rel="noopener">→ Read source</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAN BORNEO ============ -->
+<section class="panel" id="panel-can">
+  <div class="section-head">
+    <div>
+      <div class="filecode">CASE FILE NO. 02 — BERAU, EAST KALIMANTAN, BORNEO</div>
+      <h2 class="lang-ja">Conservation Action Network Borneo（CANボルネオ）</h2>
+      <h2 class="lang-en">Conservation Action Network Borneo (CAN Borneo)</h2>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h3 class="lang-ja">団体概要</h3>
+      <h3 class="lang-en">Organization Profile</h3>
+      <p class="lang-ja">CANボルネオは2019年に設立された、東カリマンタン州ベラウ県メラサ村を拠点とする<span class="gloss" title="非政府組織:政府から独立した非営利の市民組織。">NGO</span>。創設者はPaulinus Kristanto氏（創設者兼エグゼクティブディレクター）で、共同創設者Bayu Sandi氏、Susilawati氏（現エグゼクティブディレクター）、Parsianus Idam氏、Tio Kosasih氏ら多数のメンバーに支えられて発足した。現在はスタッフ77名、ボランティア314名からなるネットワークが、カリマンタンとジャワにまたがって活動している。</p>
+      <p class="lang-en">CAN Borneo is an <span class="gloss" title="Non-Governmental Organization: an independent, non-profit citizen organization operating outside government structures.">NGO</span> founded in 2019 and based in Kampung Merasa, Berau Regency, East Kalimantan. It was founded by Paulinus Kristanto (Founder &amp; Executive Director), with co-founder Bayu Sandi and early team members including Susilawati (now Executive Director), Parsianus Idam, and Tio Kosasih. Today it comprises 77 staff and 314 volunteers working across Kalimantan and Java.</p>
+
+      <p class="lang-ja">ミッションは、カリマンタン——世界屈指の<span class="gloss" title="生物多様性ホットスポット:固有種が多く生息する一方、生息地の消失リスクが極めて高い地域。">生物多様性ホットスポット</span>——において、地域コミュニティが主体となる保全モデルを構築すること。政府機関、企業、研究者、他のNGOとの協働を重視している点が特徴的である。</p>
+      <p class="lang-en">Its mission is to build community-driven conservation models in Kalimantan — one of the world's great <span class="gloss" title="A region with exceptionally high numbers of species found nowhere else, that is simultaneously under severe threat of habitat loss.">biodiversity hotspots</span> — emphasizing collaboration with government agencies, companies, researchers, and other NGOs.</p>
+
+      <h3 class="lang-ja">6つの事業の柱</h3>
+      <h3 class="lang-en">Six Program Pillars</h3>
+      <div class="pillar-grid">
+        <div class="pillar"><div class="n">01</div><h4 class="lang-ja">野生動物レスキュー</h4><h4 class="lang-en">Wildlife Rescue</h4></div>
+        <div class="pillar"><div class="n">02</div><h4 class="lang-ja">森林再生</h4><h4 class="lang-en">Restoration Forest</h4></div>
+        <div class="pillar"><div class="n">03</div><h4 class="lang-ja">森林ガーディアン（28村のコミュニティレンジャー）</h4><h4 class="lang-en">Forest Guardian (28 village ranger program)</h4></div>
+        <div class="pillar"><div class="n">04</div><h4 class="lang-ja">コミュニティ・エンパワーメント</h4><h4 class="lang-en">Community Empowering</h4></div>
+        <div class="pillar"><div class="n">05</div><h4 class="lang-ja">Wildlife Paradise Island</h4><h4 class="lang-en">Wildlife Paradise Island</h4></div>
+        <div class="pillar"><div class="n">06</div><h4 class="lang-ja">ウミガメ・ガーディアン</h4><h4 class="lang-en">Sea Turtle Guardian</h4></div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="num">2019</span><span class="lbl lang-ja">設立年</span><span class="lbl lang-en">year founded</span></div>
+        <div class="stat"><span class="num">77</span><span class="lbl lang-ja">スタッフ数</span><span class="lbl lang-en">staff members</span></div>
+        <div class="stat"><span class="num">314</span><span class="lbl lang-ja">ボランティア数</span><span class="lbl lang-en">volunteers</span></div>
+        <div class="stat"><span class="num">28</span><span class="lbl lang-ja">参加村落数（森林ガーディアン）</span><span class="lbl lang-en">villages in Forest Guardian program</span></div>
+      </div>
+
+      <h3 class="lang-ja">主要プロジェクト：Long Samリハビリセンター</h3>
+      <h3 class="lang-en">Flagship Project: Long Sam Rehabilitation Center</h3>
+      <p class="lang-ja">カリマンタンでは森林の消失・<span class="gloss" title="生息地の分断化:連続した森林が道路や農園によって切り離され、孤立した小さな断片になること。移動できる範囲が狭まり、野生動物と人間の接触機会が増える。">分断化</span>により、野生動物、特にオランウータンが道路・農園・集落の近くに追い詰められ、人間との軋轢が深刻化している地域がある。この状況に対応するため設立されたのが<b>Long Sam Wildlife Rescue and Rehabilitation Center</b>で、負傷・保護された動物のケアを行う。CANボルネオはこれと並行して、残された森林の保護や、企業と連携した野生動物<span class="gloss" title="野生動物コリドー:分断された森林断片同士をつなぎ、動物が安全に移動できるようにする緑の回廊。">コリドー（回廊）</span>整備にも取り組んでいる。資金面ではOrangutan Land Trust（英国）が継続的支援を行っている。</p>
+      <p class="lang-en">In parts of Kalimantan, forest loss and <span class="gloss" title="Habitat fragmentation: a continuous forest is cut into small, isolated patches by roads and plantations, shrinking the range animals can safely move through and increasing contact with people.">fragmentation</span> have pushed wildlife — orangutans in particular — closer to roads, plantations, and settlements, intensifying human-wildlife conflict. CAN Borneo established the <b>Long Sam Wildlife Rescue and Rehabilitation Center</b> to care for injured or displaced animals, while separately protecting remaining forest and working with companies to build wildlife <span class="gloss" title="Wildlife corridor: a strip of connected habitat that lets animals move safely between otherwise isolated forest fragments.">corridors</span>. The UK-based Orangutan Land Trust provides ongoing funding support.</p>
+
+      <div class="callout note">
+        <div class="head lang-ja">🐍 特筆すべき協力者</div>
+        <div class="head lang-en">🐍 NOTABLE COLLABORATOR</div>
+        <p class="lang-ja" style="margin:0;">インドネシアで著名な爬虫類専門家Panji Petualang氏が、人とヘビの軋轢対応（捕獲・移送、咬傷時の応急対応）に協力している。</p>
+        <p class="lang-en" style="margin:0;">Panji Petualang, a well-known Indonesian reptile expert, collaborates on resolving human-snake conflicts, including capture, relocation, and snakebite first response.</p>
+      </div>
+
+      <h3 class="lang-ja">深掘り：「野生動物レスキュー」とは具体的に何をするのか</h3>
+      <h3 class="lang-en">Deep Dive: What Does "Wildlife Rescue" Actually Involve?</h3>
+      <p class="lang-ja">「レスキュー」という言葉だけでは実態が伝わりにくいため、ここで現場で実際に行われている作業を段階ごとに分解する。前提として、レスキューが必要になる根本原因は<b>森林の分断化</b>である。連続していた森林が農園や道路で寸断されると、オランウータンやゾウなどの動物は移動範囲を失い、餌を求めて集落や農地に迷い込まざるを得なくなる。これが<span class="gloss" title="人と野生動物の軋轢（HWC）:餌場や生息地の減少により、野生動物が人間の生活圏に入り込み、農作物被害・家畜被害・人身被害・動物の負傷/殺害などが発生する状態。">人と野生動物の軋轢（Human-Wildlife Conflict, HWC）</span>であり、レスキューはその「事後対応」にあたる。</p>
+      <p class="lang-en">The word "rescue" can sound vague, so it's worth unpacking what field teams actually do, step by step. The root cause that makes rescue necessary in the first place is <b>forest fragmentation</b>: once a continuous forest is cut apart by plantations and roads, animals like orangutans and elephants lose the range they need and are forced into farms and villages in search of food. This is <span class="gloss" title="Human-Wildlife Conflict (HWC): a situation, driven by shrinking habitat and food sources, in which wild animals enter human settlements, leading to crop damage, livestock loss, human injury, or animals being injured or killed.">Human-Wildlife Conflict (HWC)</span> — and rescue work is the emergency response to it.</p>
+
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year lang-ja">①通報</div><div class="tl-year lang-en">① Report</div><h4 class="lang-ja">村人・農園労働者から、迷い込んだ動物や事故に遭った動物の通報が入る（電話・SNS経由が多い）</h4><h4 class="lang-en">A villager, plantation worker, or member of the public reports a stray or injured animal — often by phone or social media</h4></div>
+        <div class="tl-item"><div class="tl-year lang-ja">②出動・捕獲</div><div class="tl-year lang-en">② Response &amp; Capture</div><h4 class="lang-ja">フィールドチームが現地に急行。麻酔銃・捕獲ネット等を用いて、動物にも人にも危害が出ないよう安全に確保する。ヘビ対応ではPanji Petualang氏のような専門家が同行することもある</h4><h4 class="lang-en">A field team rushes to the scene and safely secures the animal — using tranquilizer darts, nets, or other tools — without harming the animal or bystanders. For snakes, a specialist like Panji Petualang may join the response</h4></div>
+        <div class="tl-item"><div class="tl-year lang-ja">③獣医評価</div><div class="tl-year lang-en">③ Veterinary Assessment</div><h4 class="lang-ja">獣医師(drh.)が健康状態を確認し、負傷・栄養状態・寄生虫などを検査。必要に応じて<span class="gloss" title="検疫:感染症の有無を確認し、他の個体や人間に病気をうつさないよう一定期間隔離すること。">検疫（隔離）</span>を行う</h4><h4 class="lang-en">A veterinarian assesses injuries, nutrition, and parasites, placing the animal in <span class="gloss" title="Quarantine: a period of isolation used to confirm an animal is free of disease before it is placed with others or released.">quarantine</span> if needed to prevent disease spread</h4></div>
+        <div class="tl-item"><div class="tl-year lang-ja">④リハビリ</div><div class="tl-year lang-en">④ Rehabilitation</div><h4 class="lang-ja">Long Samセンターで治療・栄養回復・（幼獣の場合は）野生下での行動を学ぶ訓練を行う。回復には数週間〜数年かかることもある</h4><h4 class="lang-en">At the Long Sam Center, the animal is treated, nourished, and — for young animals raised without parents — taught wild behaviors. Recovery can take weeks to years</h4></div>
+        <div class="tl-item"><div class="tl-year lang-ja">⑤放獣・移送</div><div class="tl-year lang-en">⑤ Release or Translocation</div><h4 class="lang-ja">回復後、元の生息地または安全な保護林へ<span class="gloss" title="移送（トランスロケーション）:動物を捕獲場所とは別の、より安全で適した生息地に移動させること。">移送（トランスロケーション）</span>する。回復不可能な個体は終生ケアの対象となる</h4><h4 class="lang-en">Once recovered, the animal is released or <span class="gloss" title="Translocation: moving a captured animal to a different, safer or more suitable habitat than where it was found.">translocated</span> to a safer protected forest. Animals that cannot recover are given lifelong care</h4></div>
+        <div class="tl-item"><div class="tl-year lang-ja">⑥モニタリング</div><div class="tl-year lang-en">⑥ Monitoring</div><h4 class="lang-ja">放獣後もGPS首輪や定期パトロールで追跡し、再び軋轢が起きないよう地域と連携する</h4><h4 class="lang-en">After release, teams track the animal via GPS collars or patrols and work with local communities to prevent renewed conflict</h4></div>
+      </div>
+
+      <p class="lang-ja" style="font-size:.92rem;color:var(--ink-soft);">つまり「レスキュー」は救出そのものより、<b>森林分断という構造的な原因に対する後始末</b>としての側面が強い。だからこそCANボルネオは、レスキューと並行して森林再生・コリドー整備・コミュニティ連携を同時に進めている——レスキューの件数そのものを減らすことこそが、長期的な目標だからである。</p>
+      <p class="lang-en" style="font-size:.92rem;color:var(--ink-soft);">In short, "rescue" is less about the dramatic capture moment and more about <b>cleaning up after a structural problem — forest fragmentation</b>. That's precisely why CAN Borneo runs rescue work alongside forest restoration, corridor-building, and community engagement: the real long-term goal is reducing how often a rescue is needed at all.</p>
+    </div>
+
+    <aside class="profile-card">
+      <h4 class="lang-ja">クイックリファレンス</h4>
+      <h4 class="lang-en">Quick Reference</h4>
+      <dl>
+        <dt class="lang-ja">正式名称</dt><dt class="lang-en">Full Name</dt><dd>Conservation Action Network (CAN Borneo)</dd>
+        <dt class="lang-ja">設立</dt><dt class="lang-en">Founded</dt><dd>2019</dd>
+        <dt class="lang-ja">拠点</dt><dt class="lang-en">Base</dt><dd class="lang-ja">ベラウ県、東カリマンタン州</dd><dd class="lang-en">Berau, East Kalimantan</dd>
+        <dt class="lang-ja">創設者</dt><dt class="lang-en">Founder</dt><dd>Paulinus Kristanto</dd>
+        <dt class="lang-ja">共同創設者</dt><dt class="lang-en">Co-Founder</dt><dd>Bayu Sandi</dd>
+        <dt class="lang-ja">主要パートナー</dt><dt class="lang-en">Key Partner</dt><dd>Orangutan Land Trust</dd>
+        <dt class="lang-ja">公式サイト</dt><dt class="lang-en">Website</dt><dd><a href="https://canborneo.id/" target="_blank" rel="noopener">canborneo.id</a></dd>
+      </dl>
+      <button class="copybtn" data-copy="can"><span class="lang-ja">📋 要約をコピー</span><span class="lang-en">📋 Copy Summary</span></button>
+      <button class="printbtn" onclick="window.print()"><span class="lang-ja">🖨 この資料を印刷/PDF化</span><span class="lang-en">🖨 Print / Save as PDF</span></button>
+    </aside>
+  </div>
+
+  <h3 class="lang-ja">この団体についての必読記事</h3>
+  <h3 class="lang-en">Must-Read Articles on CAN Borneo</h3>
+  <div class="source-grid">
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4 class="lang-ja">CANボルネオ紹介記事（Orangutan Land Trust）</h4>
+      <h4 class="lang-en">Feature Partner: CAN Borneo — Orangutan Land Trust</h4>
+      <div class="meta">orangutanlandtrust.com · 2026</div>
+      <p class="lang-ja" style="font-size:.9rem;">資金提供元による現地レポート。Long Samセンター設立の背景と、企業と連携したコリドー構想を具体的に説明する一次資料に近い記事。</p>
+      <p class="lang-en" style="font-size:.9rem;">A funder's field update explaining the origins of the Long Sam center and the corridor work being pursued with company partners — close to a primary source.</p>
+      <a class="readlink" href="https://www.orangutanlandtrust.com/post/feature-partner-conservation-action-network-borneo-can" target="_blank" rel="noopener">→ Read source</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">PRIMARY</span>
+      <h4 class="lang-ja">公式サイト「About Us」</h4>
+      <h4 class="lang-en">Official "About Us" Page</h4>
+      <div class="meta">canborneo.id/about-us</div>
+      <p class="lang-ja" style="font-size:.9rem;">団体のミッション・チーム構成・規模に関する一次情報源。本ドキュメントの基礎データの出典。</p>
+      <p class="lang-en" style="font-size:.9rem;">Primary source for the organization's mission, team, and scale — the base data source for this dossier.</p>
+      <a class="readlink" href="https://canborneo.id/about-us" target="_blank" rel="noopener">→ Read source</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORPORATE / STAKEHOLDER / SUPPLY CHAIN ============ -->
+<section class="panel" id="panel-chain">
+  <div class="section-head">
+    <div>
+      <div class="filecode">DISCUSSION — CORPORATE ACTORS, STAKEHOLDERS &amp; SUPPLY CHAINS</div>
+      <h2 class="lang-ja">企業・ステイクホルダー・サプライチェーンの構造</h2>
+      <h2 class="lang-en">Companies, Stakeholders &amp; Supply Chain Structure</h2>
+    </div>
+  </div>
+
+  <p class="lang-ja">ルディ・プトラ氏とCANボルネオが対峙している脅威——違法農園、森林分断、道路・鉱山開発——の背後には、共通して<b>パーム油サプライチェーン</b>という経済構造と、それを取り巻く多層的なステイクホルダーが存在する。ここでは両ケースを離れ、この構造そのものを独立して検討する。</p>
+  <p class="lang-en">Behind both the illegal plantations Rudi Putra confronts and the forest fragmentation CAN Borneo works against lies the same underlying economic structure — the <b>palm-oil supply chain</b> — and a layered set of stakeholders around it. This section steps back from both cases to examine that structure on its own terms.</p>
+
+  <h3 class="lang-ja">なぜ「パーム油」がインドネシアで特に問題視されるのか</h3>
+  <h3 class="lang-en">Why Is Palm Oil Specifically Such a Big Problem in Indonesia?</h3>
+  <p class="lang-ja">「パーム油が問題」としばしば言われるが、その理由は一つではなく、少なくとも4つの層が絡み合っている。順番に見ていく。</p>
+  <p class="lang-en">Palm oil is often described as "a problem," but that's really shorthand for at least four distinct, overlapping issues. Here they are in turn.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><span class="num">54%</span><span class="lbl lang-ja">世界のパーム油輸出に占めるインドネシアの割合(2023)</span><span class="lbl lang-en">share of global palm oil exports from Indonesia (2023)</span></div>
+    <div class="stat"><span class="num">4.5%</span><span class="lbl lang-ja">インドネシアGDPに占めるパーム油産業の割合</span><span class="lbl lang-en">of Indonesia's GDP</span></div>
+    <div class="stat"><span class="num">16.2M</span><span class="lbl lang-ja">直接・間接雇用者数</span><span class="lbl lang-en">people directly/indirectly employed</span></div>
+    <div class="stat"><span class="num">~3M ha</span><span class="lbl lang-ja">過去20年で失われた原生林（全森林減少の1/3）</span><span class="lbl lang-en">old-growth forest lost in 20 years (1/3 of all forest loss)</span></div>
+    <div class="stat"><span class="num">220M t</span><span class="lbl lang-ja">パーム油産業のCO2換算年間排出量</span><span class="lbl lang-en">CO₂-equivalent emitted per year by the sector</span></div>
+    <div class="stat"><span class="num">31,000+ ha</span><span class="lbl lang-ja">NDPE誓約後10年超でも2025年に伐採された森林面積</span><span class="lbl lang-en">ha still cleared in 2025, a decade+ after NDPE pledges</span></div>
+  </div>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">層① 経済的ジレンマ：GDPの4.5%、雇用1,600万人</span><span class="lang-en">Layer ① The Economic Dilemma: 4.5% of GDP, 16 Million Jobs</span></span><span class="flag pos lang-ja">構造要因</span><span class="flag pos lang-en">Structural</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">インドネシアは2023年に4,700万トンの<span class="gloss" title="粗パーム油(CPO):果房から搾油機で一次抽出した未精製の油。この後、精製工場でさまざまな加工油に精製される。">粗パーム油(CPO)</span>を生産し、世界輸出の54%を占める世界最大の生産・輸出国である。パーム油産業はGDPの4.5%を占め、直接・間接に1,620万人の雇用を支えるとされる。これは単純な「環境か経済か」の対立ではなく、多くの小規模農家（スモールホルダー）の生活そのものがこの作物に依存しているという事実が、規制強化を政治的に難しくしている構造要因である。</p>
+      <p class="lang-en">Indonesia produced 47 million tonnes of crude palm oil (CPO) in 2023 — 54% of all global exports, making it the world's largest producer and exporter. The sector accounts for 4.5% of GDP and an estimated 16.2 million jobs, directly and indirectly. This isn't a simple "environment vs. economy" story: millions of smallholder farmers' livelihoods genuinely depend on this crop, which is exactly what makes tightening regulation politically difficult.</p>
+    </div></div>
+  </div>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">層② 森林減少と生物多様性の喪失</span><span class="lang-en">Layer ② Deforestation &amp; Biodiversity Loss</span></span><span class="flag lang-ja">環境影響</span><span class="flag lang-en">Environmental</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">過去20年間、農園拡大はインドネシアの原生林減少の3分の1（約300万ha）を占めてきた。これはオランウータン・スマトラサイ・スマトラトラ・スマトラゾウなど、他では見られない固有種・絶滅危惧種の生息地そのものの喪失を意味する。ボルネオ島のオランウータン個体数は1950年から2025年の間に約82%減少したと推計されており、その主因は生息地の消失である。</p>
+      <p class="lang-en">Over the past 20 years, oil-palm expansion has accounted for one-third (roughly 3 million ha) of Indonesia's old-growth forest loss. That translates directly into lost habitat for species found nowhere else — orangutans, Sumatran rhinos, tigers, and elephants. The Bornean orangutan population is estimated to have declined by roughly 82% between 1950 and 2025, driven primarily by habitat loss.</p>
+    </div></div>
+  </div>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">層③ 泥炭地・火災・煙害（ヘイズ）— 気候への影響</span><span class="lang-en">Layer ③ Peatland, Fire &amp; Haze — the Climate Dimension</span></span><span class="flag lang-ja">気候変動</span><span class="flag lang-en">Climate</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">パーム油農園の約14%（220万ha）は炭素を大量に含む<span class="gloss" title="泥炭地(ピートランド):数千年かけて分解しきらない植物の死骸が堆積した湿地土壌。大量の炭素を土壌中に蓄えている。排水すると急速に酸化・分解し、CO2を放出する。">泥炭地</span>上にあるが、この一部だけでも排水・火入れによって莫大な排出源となる。泥炭地は開発のために水を抜くと徐々に沈下（<span class="gloss" title="泥炭沈下（サブシデンス）:排水された泥炭土壌が酸化・分解して体積を失い、地表面が沈み込む現象。">泥炭沈下</span>）しながら乾燥し、非常に燃えやすくなる。2015年にはこの乾燥した泥炭地での大規模な野焼き・森林火災が発生し、インドネシア国内はもとよりマレーシア・シンガポールにまで及ぶ越境の煙害（ヘイズ）を引き起こし、深刻な健康被害と経済損失をもたらした。この結果、パーム油・製紙パルプ企業への調査が相次いだ。パーム油産業全体では年間約2億2,000万トンのCO2換算排出があり、これはインドネシアの総排出量の約5分の1に相当する。</p>
+      <p class="lang-en">About 14% of Indonesia's oil-palm area (2.2 million ha) sits on carbon-rich <span class="gloss" title="Peatland: waterlogged soil built up over millennia from partly decomposed plant matter, storing enormous amounts of carbon. Once drained, it oxidizes rapidly and releases CO2.">peatland</span>, but that fraction alone is a huge emissions source. Draining peat for development causes it to gradually dry out and sink — a process called <span class="gloss" title="Peat subsidence: the gradual sinking of drained peat soil as it oxidizes and loses volume.">peat subsidence</span> — while making it extremely fire-prone. The catastrophic 2015 fire and haze crisis, fueled largely by burning on drained peatland, sent smoke across Indonesia, Malaysia, and Singapore, causing severe health and economic damage and triggering a wave of government investigations into palm oil and pulp companies. Today the sector emits roughly 220 million tonnes of CO₂-equivalent per year — about a fifth of Indonesia's total emissions.</p>
+    </div></div>
+  </div>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">層④ 土地権・人権問題</span><span class="lang-en">Layer ④ Land Rights &amp; Human Rights</span></span><span class="flag lang-ja">社会的影響</span><span class="flag lang-en">Social</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">農園開発は、先住民（ダヤック族など）や地域住民が慣習的に利用してきた土地との権利関係が明確でないまま進むことが多く、土地紛争や強制的な立ち退きにつながるケースが指摘されている。国際的な認証基準の多くは<span class="gloss" title="FPIC(自由な、事前の、十分な情報に基づく同意):開発行為の対象となる先住民・地域コミュニティに対し、事前に十分な情報を提供したうえで、強制なく合意を得るという国際的な原則。">FPIC（自由な、事前の、十分な情報に基づく同意）</span>の確保を求めているが、実際の運用は農園ごとにばらつきが大きい。</p>
+      <p class="lang-en">Plantation development often proceeds without clearly resolving customary land claims held by Indigenous groups (such as the Dayak) and local communities, leading to land conflicts and, in some cases, forced displacement. Most international certification standards require <span class="gloss" title="FPIC (Free, Prior and Informed Consent): the international principle that Indigenous peoples and local communities affected by a development must give consent freely, in advance, and with full information — without coercion.">FPIC</span>, but how rigorously it's actually applied varies enormously from plantation to plantation.</p>
+    </div></div>
+  </div>
+
+  <p class="lang-ja" style="font-size:.92rem;">重要な補足：2018〜2022年の年平均伐採面積はピーク時の18%まで低下しており、NDPE誓約（後述）や規制強化には一定の効果があったことも事実である。しかし2025年時点でも約31,000ha超が新たに伐採されており、「大規模伐採は減ったが、構造的な抜け道を通じた小口の伐採は続いている」というのが現在の実態に近い。</p>
+  <p class="lang-en" style="font-size:.92rem;">An important caveat: average annual clearing in 2018–2022 fell to just 18% of its decade-earlier peak, showing NDPE pledges and tighter regulation (discussed below) have had real effect. Yet as of 2025, over 31,000 ha were still newly cleared — the current reality is closer to "large-scale clearing has shrunk, but smaller-scale clearing through structural loopholes continues."</p>
+
+  <h3 class="lang-ja">サプライチェーンの流れ</h3>
+  <h3 class="lang-en">The Supply Chain Flow</h3>
+  <div class="chain-wrap">
+    <div class="chain">
+      <div class="node"><h5 class="lang-ja">栽培</h5><h5 class="lang-en">Cultivation</h5><span class="lang-ja">小規模農家／大規模プランテーション（<span class="gloss" title="コンセッション:政府が企業に付与する、特定区域での土地開発・伐採の権利。">コンセッション</span>）</span><span class="lang-en"><span class="gloss" title="Concession: a government-granted right for a company to develop or log a specific area of land.">Concessions</span> &amp; smallholders</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><h5 class="lang-ja">搾油工場</h5><h5 class="lang-en">Mills</h5><span class="lang-ja">果房から粗パーム油(CPO)を抽出</span><span class="lang-en">Extract crude palm oil (CPO) from fruit bunches</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><h5 class="lang-ja">精製・トレーダー</h5><h5 class="lang-en">Refiners &amp; Traders</h5><span class="lang-ja">例：Wilmar, Musim Mas, GAR</span><span class="lang-en">e.g. Wilmar, Musim Mas, GAR</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><h5 class="lang-ja">消費財メーカー</h5><h5 class="lang-en">Consumer Brands</h5><span class="lang-ja">食品・化粧品・洗剤メーカー</span><span class="lang-en">Food, cosmetics, detergent makers</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><h5 class="lang-ja">小売・消費者</h5><h5 class="lang-en">Retail &amp; Consumers</h5><span class="lang-ja">店頭・EC・家庭</span><span class="lang-en">Stores, e-commerce, households</span></div>
+    </div>
+  </div>
+  <p class="lang-ja" style="font-size:.9rem; color:var(--ink-soft);">上記の各段階を横断する形で、政府（森林環境省・州/県政府）、認証機関、NGO、金融機関/投資家、先住民・地域コミュニティが関与する。</p>
+  <p class="lang-en" style="font-size:.9rem; color:var(--ink-soft);">Cutting across every stage above are government bodies (Ministry of Forestry/Environment, provincial/district authorities), certification schemes, NGOs, financial institutions/investors, and Indigenous and local communities.</p>
+  <div class="chain-layer">
+    <span class="tag lang-ja">政府・許認可</span><span class="tag lang-en">Government &amp; Permitting</span>
+    <span class="tag lang-ja">認証機関 (RSPO/ISPO/MSPO)</span><span class="tag lang-en">Certifiers (RSPO/ISPO/MSPO)</span>
+    <span class="tag lang-ja">NGO・監視団体</span><span class="tag lang-en">NGOs &amp; Watchdogs</span>
+    <span class="tag lang-ja">金融機関・投資家</span><span class="tag lang-en">Financiers &amp; Investors</span>
+    <span class="tag lang-ja">先住民・地域住民</span><span class="tag lang-en">Indigenous &amp; Local Communities</span>
+  </div>
+
+  <h3 class="lang-ja">認証制度の比較</h3>
+  <h3 class="lang-en">Comparing Certification Schemes</h3>
+  <table class="cert">
+    <tr><th class="lang-ja">制度</th><th class="lang-en">Scheme</th><th class="lang-ja">性質</th><th class="lang-en">Nature</th><th class="lang-ja">主な論点</th><th class="lang-en">Key Issue</th></tr>
+    <tr>
+      <td colspan="2"><b>RSPO</b> <span class="lang-ja">（<span class="gloss" title="持続可能なパーム油のための円卓会議:栽培企業・トレーダー・ブランド・NGOなどが参加する国際的な任意認証団体。">持続可能なパーム油のための円卓会議</span>）</span><span class="lang-en">(<span class="gloss" title="Roundtable on Sustainable Palm Oil: a multi-stakeholder voluntary certification body including growers, traders, brands, and NGOs.">Roundtable on Sustainable Palm Oil</span>)</span></td>
+      <td colspan="2" class="lang-ja">業界横断の任意認証。2018年に泥炭地開発・森林伐採の禁止を強化</td>
+      <td colspan="2" class="lang-en">Cross-industry voluntary standard; tightened its no-deforestation/no-peat rules in 2018</td>
+    </tr>
+    <tr>
+      <td colspan="2"><b>ISPO</b></td>
+      <td colspan="2" class="lang-ja">インドネシア政府による義務認証</td>
+      <td colspan="2" class="lang-en">Mandatory certification under the Indonesian government</td>
+    </tr>
+    <tr>
+      <td colspan="2"><b>MSPO</b></td>
+      <td colspan="2" class="lang-ja">マレーシア政府による義務認証</td>
+      <td colspan="2" class="lang-en">Mandatory certification under the Malaysian government</td>
+    </tr>
+    <tr>
+      <td colspan="2" class="lang-ja">共通の批判</td><td colspan="2" class="lang-en">Common Criticism</td>
+      <td colspan="2" class="lang-ja">Greenpeace・Rainforest Action Networkなどの調査で、認証取得企業でも違法伐採や労働問題が確認され、「<span class="gloss" title="グリーンウォッシュ:実態が伴わないまま、環境に配慮しているかのように見せかけること。">グリーンウォッシュ</span>」批判が根強い</td>
+      <td colspan="2" class="lang-en">Investigations by Greenpeace and Rainforest Action Network have repeatedly found certified companies still linked to unpermitted clearing and labor abuses — persistent <span class="gloss" title="Greenwashing: presenting an image of environmental responsibility not backed by actual practice.">greenwashing</span> concerns</td>
+    </tr>
+  </table>
+
+  <h3 class="lang-ja">ケーススタディ（クリックして展開）</h3>
+  <h3 class="lang-en">Case Studies (click to expand)</h3>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">① PT Equator Sumber Rezeki／First Borneo Group — レッドフラッグ事例</span><span class="lang-en">① PT Equator Sumber Rezeki / First Borneo Group — Red-Flag Case</span></span><span class="flag lang-ja">係争中</span><span class="flag lang-en">Unresolved</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">西カリマンタン州カプアス・フル県で操業する第一ボルネオ・グループ傘下のPT Equator Sumber Rezeki（ESR）は、2025年の操業開始以来、約1,500haの森林を伐採。この15,000ha濃度区は、Betung KerihunとDanau Sentarumの2つの国立公園（UNESCO<span class="gloss" title="生物圏保護区:ユネスコが指定する、生態系保全と持続可能な利用の両立を目指すモデル地域。">生物圏保護区</span>の一部）をつなぐLabian-Leboyanコリドーと重複し、約80%が高保全価値林と推定される。政府への操業停止命令発出を求める声が続くが、2026年時点で伐採は継続している。認証やコリドーの存在と現場実態のギャップを象徴する事例。</p>
+      <p class="lang-en">Operating in Kapuas Hulu, West Kalimantan, PT Equator Sumber Rezeki (ESR), a subsidiary of First Borneo Group, has cleared roughly 1,500 ha of rainforest since starting operations in 2025. Its 15,000-ha concession overlaps the Labian–Leboyan corridor connecting the Betung Kerihun and Danau Sentarum national parks (part of a UNESCO <span class="gloss" title="Biosphere Reserve: a UNESCO-designated model area intended to balance ecosystem protection with sustainable use.">Biosphere Reserve</span>), with an estimated 80% of the area classed as high-conservation-value forest. Calls for a government stop-work order have continued, but clearing was ongoing as of early 2026 — a stark example of the gap between certification promises and on-the-ground reality.</p>
+    </div></div>
+  </div>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">② SSMS × Borneo Orangutan Survival Foundation — 企業協働モデル</span><span class="lang-en">② SSMS × Borneo Orangutan Survival Foundation — Corporate Collaboration Model</span></span><span class="flag pos lang-ja">協働事例</span><span class="flag pos lang-en">Collaboration</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">パーム油企業PT Sawit Sumbermas Sarana（SSMS）は2015年から、Borneo Orangutan Survival Foundation（BOSF）とSalat Islandsプロジェクトで協働。SSMS側の説明によれば、これはRSPOへのコミットメントの一環であり、金銭のやり取りよりも、事業慣行の変更とリハビリ用地の提供という形での協力である。</p>
+      <p class="lang-en">Since 2015, palm-oil company PT Sawit Sumbermas Sarana (SSMS) has partnered with the Borneo Orangutan Survival Foundation (BOSF) on the Salat Islands project. According to SSMS, this reflects its RSPO commitments and takes the form of changed operating practices and provided rehabilitation land, rather than a direct financial transaction.</p>
+    </div></div>
+  </div>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">③ HUTAN × Melangking Oil Palm Plantation — 共存モデル</span><span class="lang-en">③ HUTAN × Melangking Oil Palm Plantation — Coexistence Model</span></span><span class="flag pos lang-ja">共存モデル</span><span class="flag pos lang-en">Coexistence</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">マレーシア・サバ州のNGO HUTANは、Melangking Oil Palm Plantation（MOPP）の8,000ha農園内に河岸緩衝地帯の再植林による1kmのコリドーを整備。さらに39haの区画で<span class="gloss" title="アグロフォレストリー:樹木と農作物を組み合わせて栽培する土地利用方式。生物多様性と生産性の両立を狙う。">アグロフォレストリー</span>実験を実施し、森林と農園が共存できるモデルの実証を試みている。</p>
+      <p class="lang-en">Malaysian NGO HUTAN reforested a 1-km riverside buffer-zone corridor within the Melangking Oil Palm Plantation's (MOPP) 8,000-ha estate in Sabah, and set up <span class="gloss" title="Agroforestry: land use that deliberately combines trees with crops, aiming to support both biodiversity and productivity.">agroforestry</span> experiments on a 39-ha plot — testing whether forest and plantation can genuinely coexist.</p>
+    </div></div>
+  </div>
+
+  <div class="acc-item">
+    <button class="acc-head"><span><span class="lang-ja">④ サバ州のジュリスディクショナル・アプローチ</span><span class="lang-en">④ Sabah's Jurisdictional Approach</span></span><span class="flag pos lang-ja">政策モデル</span><span class="flag pos lang-en">Policy Model</span></button>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p class="lang-ja">サバ州政府が主導し、大企業だけでなく小規模農家を含む州全体の栽培者を対象に、まず州レベルの認証取得を後押しし、最終的にRSPO水準への到達を目指す官民連携の枠組み。小規模農家が単独では負担しきれない認証コストを、州全体で支える設計になっている。</p>
+      <p class="lang-en">Led by the Sabah state government, this framework helps all growers in the state — large companies and smallholders alike — first earn state-level green certification as a stepping stone toward RSPO standards, addressing the fact that certification costs are often out of reach for smallholders acting alone.</p>
+    </div></div>
+  </div>
+
+  <h3 class="lang-ja">サステナブルファイナンスと企業価値：なぜ企業は環境課題に取り組むのか</h3>
+  <h3 class="lang-en">Sustainable Finance &amp; Corporate Value: Why Companies Engage With Environmental Issues</h3>
+  <p class="lang-ja">「なぜ企業は自主的に環境対策に投資するのか」という問いへの実務的な答えは、慈善ではなく<b>資本市場・取引先へのアクセスを守るため</b>である。パーム油は資本集約的な産業であり、農園開発には長期の銀行融資が不可欠となる。したがって、融資側（銀行・機関投資家）の方針が、実質的に企業行動を左右する強力なレバーになる。</p>
+  <p class="lang-en">In practice, the honest answer to "why do companies invest in environmental measures voluntarily" is not philanthropy — it's <b>protecting access to capital and to buyers</b>. Palm oil is capital-intensive, and plantation development depends on long-term bank financing. That means lender policy — from banks and institutional investors — is one of the most powerful levers shaping company behavior.</p>
+
+  <h4 class="lang-ja">中核となる方針：NDPE誓約</h4>
+  <h4 class="lang-en">The Core Policy: NDPE Commitments</h4>
+  <p class="lang-ja"><span class="gloss" title="NDPE(森林破壊なし・泥炭地開発なし・搾取なし):2013年にWilmar Internationalが業界に先駆けて導入し、2014年に主要企業が広く署名した自主的な方針の枠組み。">「森林破壊なし・泥炭地開発なし・搾取なし」（No Deforestation, No Peat, No Exploitation, NDPE）</span>は、パーム油業界における最も広く使われる自主的コミットメントの枠組みである。2013年にWilmar Internationalが自社のサプライチェーン全体に導入したのを皮切りに、2014年には主要企業が広く署名した。現在、インドネシアの主要パーム油企業21社のうち16社がNDPE方針を持つとされる。銀行側でも、マレーシアのCIMBは2022年以降、パーム油向け融資の前提条件としてNDPE原則の採用を義務付けている。</p>
+  <p class="lang-en">The <span class="gloss" title="NDPE (No Deforestation, No Peat, No Exploitation): a voluntary policy framework first adopted by Wilmar International in 2013, then widely signed by major companies from 2014 onward.">"No Deforestation, No Peat, No Exploitation" (NDPE)</span> framework is the most widely used voluntary commitment in the palm oil industry. Wilmar International adopted it across its own supply chain first in 2013; by 2014 it had been widely signed by major players. Today, 16 of the 21 largest Indonesian palm oil companies reportedly hold NDPE policies. On the lending side, Malaysia's CIMB has required NDPE adoption as a baseline condition for palm-oil financing since 2022.</p>
+
+  <h4 class="lang-ja">TNFD：金融機関が「自然」をリスクとして開示する枠組み</h4>
+  <h4 class="lang-en">TNFD: A Framework for Disclosing Nature-Related Financial Risk</h4>
+  <p class="lang-ja"><span class="gloss" title="TNFD(自然関連財務情報開示タスクフォース):気候変動に関するTCFDの「自然版」にあたる国際的な枠組み。企業・金融機関が自然資本への依存・影響をリスクとして財務情報に開示することを促す。">TNFD（自然関連財務情報開示タスクフォース）</span>は、気候リスク開示の枠組みTCFDの「自然版」として、企業や金融機関が生物多様性・森林・水資源への依存とインパクトを財務リスクとして開示することを促す枠組みである。日本のみずほフィナンシャルグループのように、既存の気候ガバナンス体制に自然関連リスクを統合する事例も出てきている。</p>
+  <p class="lang-en"><span class="gloss" title="TNFD (Taskforce on Nature-related Financial Disclosures): the &quot;nature&quot; counterpart to the climate-focused TCFD framework, encouraging companies and financial institutions to disclose their dependencies and impacts on biodiversity, forests, and water as financial risks.">TNFD</span> is essentially the "nature" counterpart to climate risk disclosure, pushing companies and banks to treat biodiversity and forest dependency as a disclosed financial risk. Japan's Mizuho Financial Group, for instance, has begun folding nature-related risk into its existing climate governance structures.</p>
+
+  <div class="callout">
+    <div class="head lang-ja">📊 方針と実態の乖離：「制作(政策)がきついのに実体が伴っていない」問題</div>
+    <div class="head lang-en">📊 THE PLEDGE-VS-REALITY GAP</div>
+    <p class="lang-ja">ここが最も重要な論点である。方針は年々厳格化しているにもかかわらず、複数の独立調査機関が、実態との乖離を具体的な数字で示している。</p>
+    <p class="lang-en">This is the crux of the issue. Even as policies on paper have grown stricter year after year, several independent research groups have documented the gap with concrete figures.</p>
+  </div>
+
+  <table class="cert">
+    <tr><th class="lang-ja">指摘</th><th class="lang-en">Finding</th><th class="lang-ja">具体的な数字・出典</th><th class="lang-en">Specific Figures &amp; Source</th></tr>
+    <tr>
+      <td class="lang-ja">銀行融資はNDPEの外側で行われている</td><td class="lang-en">Bank lending sits outside NDPE scrutiny</td>
+      <td class="lang-ja">パーム油業界上位10行からの融資は総額110億ドルに達し、その借り手にはNDPE市場から除外された企業（例：SSMS）も含まれる（Chain Reaction Research）</td>
+      <td class="lang-en">USD 11B in loans from the top 10 banks financing palm oil, including borrowers excluded from the NDPE market, such as SSMS (Chain Reaction Research)</td>
+    </tr>
+    <tr>
+      <td class="lang-ja">森林リスク商品全体への融資規模は巨大</td><td class="lang-en">Forest-risk financing is vast in scale</td>
+      <td class="lang-ja">Global Witnessは過去10年で銀行が森林破壊関連企業に260億ドルを融資したと報告。TuK Indonesiaは森林リスク商品向け融資が305億ドルに上ると指摘</td>
+      <td class="lang-en">Global Witness: USD 26B financed to deforesting companies over a decade. TuK Indonesia: USD 30.5B flowing to forest-risk commodities</td>
+    </tr>
+    <tr>
+      <td class="lang-ja">インドネシア国内銀行の対応の遅れ</td><td class="lang-en">Indonesian domestic banks lag behind</td>
+      <td class="lang-ja">インドネシア大手5行のうち、NDPEに沿った融資方針を採用した銀行は一つもない。一方でマレーシア・シンガポール・日本の銀行の一部は既に採用済み（TuK Indonesia）</td>
+      <td class="lang-en">None of Indonesia's five largest domestic banks have adopted NDPE-aligned lending policies, while some Malaysian, Singaporean, and Japanese banks already have (TuK Indonesia)</td>
+    </tr>
+    <tr>
+      <td class="lang-ja">NDPE誓約の適用範囲が狭い（抜け穴）</td><td class="lang-en">NDPE scope loopholes</td>
+      <td class="lang-ja">NDPE方針は多くの場合「パーム油事業のみ」に適用され、同じ企業グループが営む伐採・鉱業事業には及ばない。木材プランテーション企業でNDPE方針を持つのはごく一部にとどまる</td>
+      <td class="lang-en">NDPE policies typically cover only the palm-oil business, not a group's logging or mining arms; very few industrial tree-plantation firms hold NDPE policies at all</td>
+    </tr>
+    <tr>
+      <td class="lang-ja">誓約から10年超でも伐採は継続</td><td class="lang-en">Clearing persists a decade-plus after pledges</td>
+      <td class="lang-ja">2025年単年でも31,000ha超が新たに伐採され、原因として「トレーサビリティの欠如」「企業所有構造の抜け穴」「第三者搾油工場を経由した実質的なロンダリング」が挙げられている（Mongabay, 2026）</td>
+      <td class="lang-en">Over 31,000 ha were still cleared in 2025 alone, attributed to incomplete traceability, corporate-ownership loopholes, and effective "laundering" of fruit through third-party mills (Mongabay, 2026)</td>
+    </tr>
+  </table>
+
+  <p class="lang-ja" style="font-size:.92rem; color:var(--ink-soft);">つまり「企業価値を守るために環境対応が必要」という論理自体は機能しているものの、それは主に<b>国際的な大手ブランド・輸出向け大手トレーダー</b>にとって強い動機となる一方、国内資本・国内銀行が主な資金源である企業には、同じ圧力がまだ十分に及んでいない、というのが現状の骨格である。第①パートで見たESR／First Borneo Groupの事例は、まさにこの「国内資本・地方許認可で動く企業」に規制と監視の目が届きにくいという構造を象徴している。</p>
+  <p class="lang-en" style="font-size:.92rem; color:var(--ink-soft);">In short, "sustainability protects corporate value" does work as a logic — but mainly for large international brands and export-facing traders. That same pressure has not yet fully reached companies financed primarily by domestic capital and domestic banks. The ESR / First Borneo Group case discussed above is a textbook example of exactly this blind spot: a company operating on domestic financing and local permitting, largely outside the reach of international certification pressure or binding regulation.</p>
+
+  <h3 class="lang-ja">規制動向：EU森林破壊防止規則（EUDR）</h3>
+  <h3 class="lang-en">Regulatory Context: The EU Deforestation Regulation (EUDR)</h3>
+  <p class="lang-ja">任意の企業認証とは別に、法的拘束力を持つ規制として注目されるのが<span class="gloss" title="EU森林破壊防止規則(EUDR):パーム油・大豆・牛肉・木材など7品目について、EU市場に流通する製品が森林破壊に関与していないことを企業に証明させるEU法。">EU森林破壊防止規則（EUDR）</span>である。2023年に発効したが、適用開始時期は2度延期され、現時点では大・中規模事業者は2026年12月30日、小規模事業者は2027年6月30日から適用される予定。パーム油を含む対象7品目とその派生品（せっけん等の加工品も検討中）について、企業に<span class="gloss" title="ジオロケーション・トレーサビリティ:製品がどの区画の土地で生産されたかを、GPS座標データによって追跡できるようにする仕組み。">ジオロケーションによるトレーサビリティ</span>の提出を義務付ける。</p>
+  <p class="lang-en">Distinct from voluntary corporate certification, the legally binding <span class="gloss" title="EU Deforestation Regulation (EUDR): EU law requiring companies to prove that products in seven categories — including palm oil, soy, beef, and wood — placed on the EU market are not linked to deforestation.">EU Deforestation Regulation (EUDR)</span> entered into force in 2023. Its application date has been postponed twice and currently stands at 30 December 2026 for large and medium operators and 30 June 2027 for small ones. It requires companies to submit <span class="gloss" title="Geolocation traceability: using GPS coordinates to trace a product back to the specific plot of land where it was grown.">geolocation-based traceability</span> data for seven covered commodities, including palm oil and a growing list of derived products such as soap.</p>
+
+  <div class="callout">
+    <div class="head lang-ja">💬 考察：自主的認証と拘束力のあるガバナンスのギャップ</div>
+    <div class="head lang-en">💬 DISCUSSION: The Gap Between Voluntary Certification and Binding Governance</div>
+    <p class="lang-ja">RSPOのようなブランド主導の任意認証は、企業の評判リスク管理や消費者への説明責任として機能する一方、ESRの事例が示すように、現場での違法伐採を止める強制力には限界がある。これに対しEUDRのような法規制は罰則を伴うが、対象国・対象企業の外側で生産・消費される分には及ばない。銀行融資というもう一つのレバーも、国内資本中心の企業には十分に効いていない。この三重の間隙（任意認証・国境をまたぐ法規制・国内金融）を実質的に埋めているのが、FKL・HAkA・CANボルネオのような現地NGOによる監視・パトロール・報告であり、これが規制・認証・融資判断の「目」として機能している構造が見えてくる。</p>
+    <p class="lang-ja">では「企業価値を守るために環境課題に取り組むべきこと」を具体的に言えば、次の3点に集約される。第一に、NDPE等の方針を<b>グループ全体（伐採・鉱業事業も含め）</b>に適用し、パーム油事業だけの部分適用という抜け穴を塞ぐこと。第二に、<b>プランテーション区画レベルまでのトレーサビリティ</b>（原料がどの土地由来かを追跡できる仕組み）に投資し、第三者搾油工場を経由した実質的な「ロンダリング」を防ぐこと。第三に、方針の宣言だけでなく<b>資金提供元の銀行・投資家自身がNDPE水準を融資条件化する</b>ことで、方針と実態の乖離を生む資金源そのものを断つこと。これらが伴わない限り、「認証は取得しているが現場は変わらない」という乖離は解消されない。</p>
+    <p class="lang-en">Brand-led voluntary certification like RSPO functions as reputational risk management and a consumer-facing accountability signal, but as the ESR case shows, it has limited power to actually halt illegal clearing on the ground. Binding regulation like the EUDR carries penalties, but only reaches products entering EU-regulated markets. And bank financing — the other major lever — still doesn't fully reach companies backed mainly by domestic capital. What actually fills this triple gap (voluntary certification, cross-border regulation, and domestic finance) is field-level monitoring, patrolling, and reporting by local NGOs like FKL, HAkA, and CAN Borneo, functioning as the "eyes" that make certification, regulation, and lending decisions meaningful in the first place.</p>
+    <p class="lang-en">So what would it concretely mean for a company to address environmental issues in order to actually protect its corporate value? Three things: first, apply NDPE-style policies across the <b>whole corporate group</b> — including logging and mining arms — instead of only the palm-oil business, closing the scope loophole. Second, invest in <b>plantation-level traceability</b> so raw material can be traced back to a specific plot of land, cutting off the laundering route through third-party mills. Third, get the <b>banks and investors providing capital</b> to make NDPE-equivalent standards a genuine lending condition, cutting off the funding source that lets the pledge-vs-reality gap persist. Without all three, "certified on paper, unchanged on the ground" will remain the norm.</p>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="panel" id="panel-sources">
+  <div class="section-head">
+    <div>
+      <div class="filecode">SOURCES &amp; MUST-READ INDEX</div>
+      <h2 class="lang-ja">参考文献・必読記事 一覧</h2>
+      <h2 class="lang-en">Sources &amp; Must-Read Index</h2>
+    </div>
+  </div>
+  <div class="source-grid">
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>Rudi Putra — Goldman Environmental Prize (official profile)</h4>
+      <div class="meta">goldmanprize.org</div>
+      <a class="readlink" href="https://www.goldmanprize.org/recipient/rudi-putra/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>"Never too late to save Earth" — Mongabay Q&amp;A</h4>
+      <div class="meta">news.mongabay.com · 2021</div>
+      <a class="readlink" href="https://news.mongabay.com/2021/06/never-too-late-to-save-earth-qa-with-leuser-forest-guardian-rudi-putra/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>"Protecting Indonesia's Tropical Ecosystems with Rudi Putra"</h4>
+      <div class="meta">Goldman Environmental Prize blog</div>
+      <a class="readlink" href="https://www.goldmanprize.org/blog/protecting-indonesias-tropical-ecosystems-with-rudi-putra/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>Leuser Ecosystem Spatial Planning: A Momentum Not to Be Wasted Post-Senyar</h4>
+      <div class="meta">Yayasan HAkA · 2026</div>
+      <a class="readlink" href="https://haka.or.id/en/leuser-ecosystem-spatial-planning-a-momentum-not-to-be-wasted-post-senyar/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>Environmental Observers Urge Leuser Inclusion in Aceh's Spatial Plan</h4>
+      <div class="meta">Yayasan HAkA · Sept. 2025</div>
+      <a class="readlink" href="https://haka.or.id/en/environmental-observers-urge-leuser-ecosystem-to-be-included-in-the-national-strategic-area-in-acehs-spatial-plan/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">PRIMARY</span>
+      <h4>CAN Borneo — Official Website (Home / About Us)</h4>
+      <div class="meta">canborneo.id</div>
+      <a class="readlink" href="https://canborneo.id/about-us" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>Feature Partner: Conservation Action Network Borneo (CAN)</h4>
+      <div class="meta">Orangutan Land Trust · 2026</div>
+      <a class="readlink" href="https://www.orangutanlandtrust.com/post/feature-partner-conservation-action-network-borneo-can" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>Indigenous Dayak Sound Alarm as Palm Oil Firm Razes Orangutan Habitat in Borneo</h4>
+      <div class="meta">Mongabay · Dec. 2025</div>
+      <a class="readlink" href="https://news.mongabay.com/2025/12/indigenous-dayak-sound-alarm-as-palm-oil-firm-razes-orangutan-habitat-in-borneo/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>Palm Oil Clearing Advances in Bornean Orangutan Habitat Despite Red Flags</h4>
+      <div class="meta">Mongabay · March 2026</div>
+      <a class="readlink" href="https://news.mongabay.com/2026/03/palm-oil-clearing-advances-in-bornean-orangutan-habitat-despite-red-flags/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>Roundtable on Sustainable Palm Oil (RSPO) — Official Site</h4>
+      <div class="meta">rspo.org</div>
+      <a class="readlink" href="https://rspo.org/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>Implementing the EU Deforestation Regulation (EUDR)</h4>
+      <div class="meta">European Commission, Green Forum</div>
+      <a class="readlink" href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge">MUST-READ</span>
+      <h4>Loopholes Undermine Palm Oil Industry's Anti-Deforestation Pledges</h4>
+      <div class="meta">Mongabay · May 2026</div>
+      <p class="lang-ja" style="font-size:.9rem;">NDPE誓約から10年超が経過してもなお森林減少が続く構造的な理由（トレーサビリティ不足・所有構造の抜け穴）を解説した必読記事。</p>
+      <p class="lang-en" style="font-size:.9rem;">Explains the structural reasons — traceability gaps, ownership loopholes — why deforestation persists more than a decade after NDPE pledges.</p>
+      <a class="readlink" href="https://news.mongabay.com/2026/05/loopholes-undermine-palm-oil-industrys-antideforestation-pledges/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>Indonesian Palm Oil Exports and Deforestation</h4>
+      <div class="meta">Trase / SEI / Global Canopy</div>
+      <a class="readlink" href="https://trase.earth/insights/indonesian-palm-oil-exports-and-deforestation" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>USD 11B in Loans to Palm Oil Industry: ESG Risks for Bank Investors</h4>
+      <div class="meta">Chain Reaction Research</div>
+      <a class="readlink" href="https://chainreactionresearch.com/report/usd-11b-loans-to-palm-oil-industry-esg-issues-may-create-indirect-risks-for-bank-investors/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>Banks Make $26bn in a Decade of Financing Deforesting Companies</h4>
+      <div class="meta">Global Witness</div>
+      <a class="readlink" href="https://globalwitness.org/en/campaigns/forests/banks-make-26-billion-in-a-decade-of-financing-deforesting-companies/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+    <div class="source-card">
+      <span class="badge secondary">CONTEXT</span>
+      <h4>Major Banks in Indonesia Financing Forest Destruction (Banking on Biodiversity Collapse)</h4>
+      <div class="meta">TuK Indonesia · 2024</div>
+      <a class="readlink" href="https://www.tuk.or.id/en/2024/03/7345/" target="_blank" rel="noopener">→ Open</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="lang-ja">本資料は公開情報（NGO公式サイト、Mongabay、Goldman Environmental Prize等）に基づく調査ノートです。企業名・データは各出典時点のものであり、変動する可能性があります。</span>
+  <span class="lang-en">This dossier is a research note based on public sources (official NGO sites, Mongabay, the Goldman Environmental Prize, etc.). Company names and figures reflect the time of each source and may have changed.</span>
+</footer>
+
+<script>
+// ---- language toggle ----
+document.querySelectorAll('.langtoggle button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.documentElement.setAttribute('data-lang', btn.dataset.setlang);
+    document.querySelectorAll('.langtoggle button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ---- tab nav ----
+document.querySelectorAll('#tabnav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#tabnav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ---- glossary tooltip ----
+const tooltip = document.getElementById('tooltip');
+function showTip(el){
+  const def = el.getAttribute('title');
+  if(!def) return;
+  el.setAttribute('data-title', def);
+  el.removeAttribute('title');
+  tooltip.innerHTML = def;
+  const r = el.getBoundingClientRect();
+  tooltip.style.display='block';
+  let top = r.top - tooltip.offsetHeight - 10;
+  if(top < 8) top = r.bottom + 10;
+  let left = Math.min(Math.max(8, r.left), window.innerWidth - tooltip.offsetWidth - 8);
+  tooltip.style.top = top+'px';
+  tooltip.style.left = left+'px';
+}
+document.querySelectorAll('.gloss').forEach(el=>{
+  el.addEventListener('mouseenter',()=>showTip(el));
+  el.addEventListener('mouseleave',()=>{tooltip.style.display='none';});
+  el.addEventListener('click',(e)=>{e.preventDefault(); showTip(el);});
+});
+document.addEventListener('scroll',()=>{tooltip.style.display='none';});
+
+// ---- accordion ----
+document.querySelectorAll('.acc-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    h.parentElement.classList.toggle('open');
+  });
+});
+
+// ---- copy summary ----
+const summaries = {
+  rudi: {
+    ja: "ルディ・プトラ（1977年生、アチェ州出身）は生物学者・保全活動家。Forum Konservasi Leuser（FKL）を率い、スマトラ島レウセル生態系（260万ha）で違法パーム油農園26カ所を撤去し、約486haの生息地を再生。スマトラサイの密猟ゼロを2000年代初頭から維持。2013年に140万人超の署名を集め、2014年ゴールドマン環境賞を受賞。現在はアチェ州空間計画へのレウセル生態系の明記を求める運動を継続中。",
+    en: "Rudi Putra (b. 1977, Aceh) is a biologist and conservation activist who leads the Leuser Conservation Forum (FKL). In Sumatra's 2.6-million-hectare Leuser Ecosystem, he has dismantled 26 illegal oil-palm plantations and restored roughly 486 ha of habitat, while maintaining zero Sumatran rhino poaching since the early 2000s. His 2013 petition gathered over 1.4 million signatures, and he received the 2014 Goldman Environmental Prize. He continues to push for the Leuser Ecosystem's formal inclusion in Aceh's spatial plan."
+  },
+  can: {
+    ja: "Conservation Action Network Borneo（CANボルネオ）は2019年設立、東カリマンタン州ベラウ県拠点のNGO。創設者Paulinus Kristanto、共同創設者Bayu Sandiのもと、スタッフ77名・ボランティア314名がカリマンタンとジャワで活動。野生動物レスキュー、森林再生、28村のコミュニティレンジャーによる森林ガーディアン、コミュニティ・エンパワーメントなど6つの柱で事業を展開。Long Sam Wildlife Rescue and Rehabilitation Centerを運営し、企業と連携した野生動物コリドー整備も推進。Orangutan Land Trustが資金支援。",
+    en: "Conservation Action Network Borneo (CAN Borneo) is a Kalimantan-based NGO founded in 2019 in Berau, East Kalimantan. Founded by Paulinus Kristanto with co-founder Bayu Sandi, it now runs a network of 77 staff and 314 volunteers across Kalimantan and Java, organized around six pillars including wildlife rescue, forest restoration, and a 28-village community forest ranger program. It operates the Long Sam Wildlife Rescue and Rehabilitation Center and works with companies on wildlife corridors, supported by funding from the Orangutan Land Trust."
+  }
+};
+document.querySelectorAll('.copybtn').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const lang = document.documentElement.getAttribute('data-lang');
+    const key = btn.dataset.copy;
+    const text = summaries[key][lang];
+    try{
+      await navigator.clipboard.writeText(text);
+      const original = btn.innerHTML;
+      btn.innerHTML = lang==='ja' ? '✅ コピーしました' : '✅ Copied!';
+      setTimeout(()=>{btn.innerHTML = original;}, 1800);
+    }catch(e){
+      alert(text);
+    }
+  });
+});
+</script>
+</body>
+</html>
